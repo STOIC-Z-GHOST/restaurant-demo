@@ -70,7 +70,14 @@ export default async function MenuPage() {
     label: CATEGORY_LABELS[cat],
     background: CATEGORY_BACKGROUND[cat],
     backgroundSize: CATEGORY_BACKGROUND_SIZE[cat] ?? "cover",
-    items: items.filter((i) => i.category === cat),
+    // the chef's pick leads each category (stable sort keeps the rest in order)
+    items: items
+      .filter((i) => i.category === cat)
+      .sort(
+        (x, y) =>
+          Number(Boolean(MENU_NOTES[y.name]?.chefsPick)) -
+          Number(Boolean(MENU_NOTES[x.name]?.chefsPick))
+      ),
   })).filter((group) => group.items.length > 0);
 
   return (
@@ -135,66 +142,107 @@ export default async function MenuPage() {
             {/* dishes */}
             <div className="mx-auto max-w-6xl px-3 py-5 sm:px-12 sm:py-10">
               <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
-                {group.items.map((item) => (
-                  <Link
-                    key={item.id}
-                    href={`/menu/${item.id}`}
-                    className="group flex flex-col bg-surface border border-line rounded-sm overflow-hidden transition-[border-color,box-shadow] duration-300 hover:border-accent hover:shadow-[0_10px_30px_rgba(60,40,10,0.12)]"
-                  >
-                    {item.imageUrl && (
-                      // Whole photo, never cropped: it sits centred in a square, and
-                      // a blurred copy of the same photo fills any leftover space.
-                      <div className="relative w-full aspect-square overflow-hidden bg-muted">
-                        <Image
-                          src={item.imageUrl}
-                          alt=""
-                          aria-hidden="true"
-                          fill
-                          sizes="64px"
-                          className="object-cover scale-125 blur-2xl opacity-70"
-                        />
-                        <Image
-                          src={item.imageUrl}
-                          alt={item.name}
-                          fill
-                          sizes="(min-width: 1024px) 33vw, 50vw"
-                          className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                        />
-                        {MENU_NOTES[item.name]?.chefsPick && (
-                          <ChefsPick className="absolute left-2 top-2 z-10 sm:left-3 sm:top-3" />
-                        )}
-                      </div>
-                    )}
-                    <div className="flex flex-1 flex-col p-3 sm:p-6">
-                      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline sm:gap-4">
-                        <h3 className="font-serif font-semibold text-[17px] sm:text-[22px] leading-[1.3] text-foreground-strong">
-                          {item.name}
-                        </h3>
-                        <span className="font-body font-bold tabular-nums tracking-[0.04em] text-sm sm:text-[15px] text-accent whitespace-nowrap mt-0.5 sm:mt-0">
-                          ${(item.price / 100).toFixed(2)}
-                        </span>
-                      </div>
-                      <p className="font-body text-[13px] sm:text-[15px] text-secondary mt-1.5 sm:mt-3 leading-[1.5] line-clamp-3 sm:line-clamp-none">
-                        {item.description}
-                      </p>
-                      <div className="mt-auto pt-3 sm:pt-5 flex items-center justify-between gap-3">
-                        <div className="flex gap-2 flex-wrap">
-                          {item.dietaryTags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="font-body text-[11px] sm:text-xs px-2 sm:px-2.5 py-0.5 rounded-full border border-line-strong text-muted-foreground bg-background"
-                            >
-                              {tagLabel(tag)}
-                            </span>
-                          ))}
+                {group.items.map((item) => {
+                  const feature = Boolean(MENU_NOTES[item.name]?.chefsPick);
+                  return (
+                    <Link
+                      key={item.id}
+                      href={`/menu/${item.id}`}
+                      // Thin 1px rule, 2px corners, no shadow: a printed menu,
+                      // not an app card. The chef's pick runs full width.
+                      className={`group flex flex-col bg-surface border border-line rounded-sm overflow-hidden transition-colors duration-300 hover:border-accent ${
+                        feature ? "col-span-2 lg:col-span-3 md:flex-row" : ""
+                      }`}
+                    >
+                      {item.imageUrl && (
+                        // Whole photo, never cropped: it sits centred in its
+                        // frame, and a blurred copy fills any leftover space.
+                        <div
+                          className={`relative w-full overflow-hidden bg-muted ${
+                            feature
+                              ? "aspect-[4/3] md:aspect-auto md:w-[58%] md:min-h-[380px]"
+                              : "aspect-square"
+                          }`}
+                        >
+                          <Image
+                            src={item.imageUrl}
+                            alt=""
+                            aria-hidden="true"
+                            fill
+                            sizes="64px"
+                            className="object-cover scale-125 blur-2xl opacity-70"
+                          />
+                          <Image
+                            src={item.imageUrl}
+                            alt={item.name}
+                            fill
+                            sizes={
+                              feature
+                                ? "(min-width: 1024px) 640px, (min-width: 768px) 58vw, 100vw"
+                                : "(min-width: 1024px) 33vw, 50vw"
+                            }
+                            className="photo-warm object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-[#d9a85f]/10 mix-blend-multiply"
+                          />
+                          {feature && (
+                            <ChefsPick className="absolute left-2 top-2 z-10 sm:left-3 sm:top-3" />
+                          )}
                         </div>
-                        <span className="hidden sm:inline font-body text-sm text-accent whitespace-nowrap underline-offset-4 group-hover:underline">
-                          See ingredients
-                        </span>
+                      )}
+                      <div
+                        className={`flex flex-1 flex-col ${
+                          feature ? "p-4 sm:p-6 md:justify-center md:p-10" : "p-3 sm:p-6"
+                        }`}
+                      >
+                        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline sm:gap-4">
+                          <h3
+                            className={`font-serif font-semibold leading-[1.3] text-foreground-strong ${
+                              feature
+                                ? "text-[22px] sm:text-[26px] md:text-[32px]"
+                                : "text-[17px] sm:text-[22px]"
+                            }`}
+                          >
+                            {item.name}
+                          </h3>
+                          <span className="font-body font-bold tabular-nums tracking-[0.04em] text-sm sm:text-[15px] text-accent whitespace-nowrap mt-0.5 sm:mt-0">
+                            ${(item.price / 100).toFixed(2)}
+                          </span>
+                        </div>
+                        <p
+                          className={`font-body text-secondary leading-[1.5] ${
+                            feature
+                              ? "text-[15px] mt-3 md:text-base md:mt-4"
+                              : "text-[13px] sm:text-[15px] mt-1.5 sm:mt-3 line-clamp-3 sm:line-clamp-none"
+                          }`}
+                        >
+                          {item.description}
+                        </p>
+                        <div className="mt-auto pt-3 sm:pt-5 flex items-center justify-between gap-3">
+                          <div className="flex gap-2 flex-wrap">
+                            {item.dietaryTags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="font-body text-[11px] sm:text-xs px-2 sm:px-2.5 py-0.5 rounded-full border border-line-strong text-muted-foreground bg-background"
+                              >
+                                {tagLabel(tag)}
+                              </span>
+                            ))}
+                          </div>
+                          <span
+                            className={`font-body text-sm text-accent whitespace-nowrap underline-offset-4 group-hover:underline ${
+                              feature ? "inline" : "hidden sm:inline"
+                            }`}
+                          >
+                            See ingredients
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  </Link>
-                ))}
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </section>

@@ -114,39 +114,39 @@ header :focus-visible {
 }
 
 /* ---- splash screen -------------------------------------------------------
-   The glyph is revealed bottom-to-top by sliding one soft-edged mask over it.
-   The mask is 3x the element's height: its bottom third is opaque, the middle
-   third is the feathered edge, its top third is transparent. Position 0% shows
-   the transparent part (hidden); 100% shows the opaque part (fully revealed). */
-.splash-glyph {
-  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 33.333%, transparent 66.666%, transparent 100%);
-  mask-image: linear-gradient(to top, #000 0%, #000 33.333%, transparent 66.666%, transparent 100%);
-  -webkit-mask-size: 100% 300%;
-  mask-size: 100% 300%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: 0 0;
-  mask-position: 0 0;
-  filter: drop-shadow(0 0 24px rgba(224, 180, 110, 0.35));
-  animation: splash-reveal 1400ms cubic-bezier(0.22, 1, 0.36, 1) 100ms forwards;
+   The mark is revealed bottom-to-top with ONE clip-path wipe (a hard, clean
+   edge climbing up the glyph) plus a small rise and fade. Everything is on the
+   GPU-friendly properties (clip-path / transform / opacity).
+   The curve matters: a pure ease-out (e.g. 0.16, 1, 0.3, 1) does ~60% of the
+   wipe in the first 12% of the time, so the mark looks like it popped on.
+   This one starts gently, speeds up through the middle, then glides to a stop.
+   `both` keeps the glyph hidden during the start delay. */
+:root {
+  --splash-ease: cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+.splash-glyph-reveal {
+  animation: splash-reveal 1400ms var(--splash-ease) 100ms both;
+  will-change: clip-path, transform, opacity;
 }
 
 @keyframes splash-reveal {
   from {
-    -webkit-mask-position: 0 0;
-    mask-position: 0 0;
-    transform: translateY(24px);
+    clip-path: inset(100% 0 0 0);
+    opacity: 0.4;
+    transform: translateY(8px);
   }
   to {
-    -webkit-mask-position: 0 100%;
-    mask-position: 0 100%;
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
     transform: translateY(0);
   }
 }
 
+/* warm ambient glow behind the 3D mark (not used with the flat vector mark) */
 .splash-glow {
   opacity: 0;
-  animation: splash-glow-in 1500ms ease-out 100ms forwards;
+  animation: splash-glow-in 1400ms ease-out 100ms both;
 }
 
 @keyframes splash-glow-in {
@@ -156,13 +156,15 @@ header :focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-glyph {
-    animation: none;
-    -webkit-mask-position: 0 100%;
-    mask-position: 0 100%;
-  }
+  .splash-glyph-reveal,
   .splash-glow {
     animation: none;
-    opacity: 1;
   }
+}
+
+/* Warms bright studio-white plates toward the page's espresso-and-gold
+   lighting so photos don't read as pasted-on. Pair with the multiply tint
+   overlay on the photo's frame. Remove the class to see the originals. */
+.photo-warm {
+  filter: sepia(0.12) saturate(1.06) contrast(1.02);
 }

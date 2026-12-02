@@ -85,7 +85,11 @@ export default async function MenuItemPage({
                 height={1400}
                 priority
                 sizes="(min-width: 672px) 672px, 100vw"
-                className="w-full h-auto max-h-[75vh] object-contain"
+                className="photo-warm w-full h-auto max-h-[75vh] object-contain"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[#d9a85f]/10 mix-blend-multiply"
               />
             </div>
           )}
