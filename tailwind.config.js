@@ -19,6 +19,7 @@ module.exports = {
         display: ["var(--font-display)", "Georgia", "serif"],
         serif: ["var(--font-serif)", "Georgia", "serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
+        hand: ["var(--font-hand)", "cursive"],
       },
     },
   },

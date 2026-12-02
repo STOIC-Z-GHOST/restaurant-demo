@@ -56,7 +56,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(8,6,3,0.55) 0%, rgba(8,6,3,0.35) 30%, rgba(8,6,3,0.55) 60%, rgba(6,5,3,0.8) 100%)",
+            "linear-gradient(180deg, rgba(8,6,3,0.55) 0%, rgba(8,6,3,0.42) 30%, rgba(8,6,3,0.6) 55%, rgba(6,5,3,0.8) 100%)",
         }}
       />
 
@@ -87,22 +87,43 @@ export default function Hero() {
           AHADU
         </h1>
 
-        <p className="mt-6 font-serif italic text-xl sm:text-2xl leading-snug tracking-wide text-[#D8BE8F] opacity-90">
-          The table is set. Come as you are, stay for the evening.
-        </p>
+        {/* Tagline. Sits over bright marble veins and pendant lights that are
+            close to its own gold, so it gets (1) a pale cream colour instead of
+            gold, (2) a heavier weight, (3) a dark halo on the glyphs and (4) a
+            soft dark scrim behind the whole block. On phones it breaks after the
+            first sentence and is centred, to match the wordmark and nav. */}
+        <div className="relative mt-6 max-w-full">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-8 -inset-y-5 -z-10 rounded-[50%] bg-[rgba(6,5,3,0.55)] blur-xl"
+          />
+          <p
+            className="text-center text-balance font-serif italic font-medium text-xl sm:text-2xl leading-snug tracking-wide text-[#F3EBDA]"
+            style={{
+              textShadow:
+                "0 1px 2px rgba(0,0,0,0.95), 0 0 14px rgba(0,0,0,0.85), 0 0 32px rgba(0,0,0,0.6)",
+            }}
+          >
+            <span className="block sm:inline">Locally roasted espresso from 6 AM.</span>{" "}
+            <span className="block sm:inline">Dry-aged ribeye after dark.</span>
+          </p>
+        </div>
 
         <nav className="mt-14 flex flex-col items-center gap-7">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="inline-block font-display font-medium text-sm sm:text-base tracking-[0.3em] text-[#EDE6D6] hover:text-[#F6EFE0] hover:scale-110 transition-all duration-500 ease-out hover:[text-shadow:0_0_28px_rgba(224,180,110,0.75),0_0_56px_rgba(224,180,110,0.35),0_2px_8px_rgba(0,0,0,0.7)]"
-              style={{
-                textShadow:
-                  "0 0 18px rgba(224,180,110,0.4), 0 0 36px rgba(224,180,110,0.15), 0 2px 8px rgba(0,0,0,0.7)",
-              }}
+              className="group relative inline-block font-display font-medium text-sm sm:text-base tracking-[0.3em] text-[#EDE6D6] transition-colors duration-300 hover:text-[#F6EFE0] focus-visible:text-[#F6EFE0] focus-visible:outline-none"
+              style={{ textShadow: "0 1px 8px rgba(0,0,0,0.75)" }}
             >
               {item.label.toUpperCase()}
+              {/* hairline that draws in from the left; right inset cancels the
+                  trailing letter-spacing so it lines up with the last letter */}
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-2 left-0 right-[0.3em] h-px origin-left scale-x-0 bg-[#c9a66b] transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
+              />
             </Link>
           ))}
         </nav>

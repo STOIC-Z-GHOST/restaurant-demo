@@ -3,6 +3,8 @@ import { db } from "@/db";
 import { menuItems } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import Link from "next/link";
+import ChefsPick from "../components/ChefsPick";
+import { MENU_NOTES } from "@/lib/menu-notes";
 import Image from "next/image";
 import Diamond from "../components/Diamond";
 import SectionDivider from "../components/SectionDivider";
@@ -158,6 +160,9 @@ export default async function MenuPage() {
                           sizes="(min-width: 1024px) 33vw, 50vw"
                           className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                         />
+                        {MENU_NOTES[item.name]?.chefsPick && (
+                          <ChefsPick className="absolute left-2 top-2 z-10 sm:left-3 sm:top-3" />
+                        )}
                       </div>
                     )}
                     <div className="flex flex-1 flex-col p-3 sm:p-6">

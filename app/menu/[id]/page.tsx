@@ -4,6 +4,8 @@ import { eq, asc } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import ChefsPick from "../../components/ChefsPick";
+import { MENU_NOTES } from "@/lib/menu-notes";
 import Image from "next/image";
 import IngredientDetailClient from "./IngredientDetailClient";
 import SiteHeader from "../../components/SiteHeader";
@@ -49,6 +51,15 @@ export default async function MenuItemPage({
       : null;
   const others = siblings.filter((s) => s.id !== item.id);
 
+  const note = MENU_NOTES[item.name];
+  let pairedItem: { id: number; name: string } | null = null;
+  if (note?.pairing) {
+    const all = await db
+      .select({ id: menuItems.id, name: menuItems.name })
+      .from(menuItems);
+    pairedItem = all.find((m) => m.name === note.pairing!.item) ?? null;
+  }
+
   return (
     <>
       <SiteHeader />
@@ -63,7 +74,10 @@ export default async function MenuItemPage({
 
           {item.imageUrl && (
             // natural proportions: the whole photo, never cropped
-            <div className="mt-6 rounded-sm overflow-hidden border border-line bg-muted">
+            <div className="relative mt-6 rounded-sm overflow-hidden border border-line bg-muted">
+              {note?.chefsPick && (
+                <ChefsPick className="absolute left-3 top-3 z-10 sm:left-4 sm:top-4" />
+              )}
               <Image
                 src={item.imageUrl}
                 alt={item.name}
@@ -78,6 +92,22 @@ export default async function MenuItemPage({
 
           <div className="mt-10">
             <IngredientDetailClient item={item} />
+
+            {note?.pairing && pairedItem && (
+              <p className="mt-8 border-l-2 border-accent pl-4 font-body text-[15px] leading-[1.6] text-secondary">
+                <span className="font-serif italic text-lg text-foreground-strong">
+                  Pairs well with{" "}
+                </span>
+                <Link
+                  href={`/menu/${pairedItem.id}`}
+                  className="text-accent underline-offset-4 hover:underline"
+                >
+                  {pairedItem.name}
+                </Link>
+                {" — "}
+                {note.pairing.why}.
+              </p>
+            )}
           </div>
 
           {/* previous / next within the category */}

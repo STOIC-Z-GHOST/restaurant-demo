@@ -9,7 +9,7 @@ async function seed() {
     // ---------- breakfast ----------
     {
       name: "Avocado Toast",
-      description: "Smashed avocado on toasted seeded sourdough, topped with a fried egg, chili flakes and fresh chives.",
+      description: "Smashed avocado on toasted seeded sourdough with a fried egg on top. The chili flakes bring a little heat and the chives keep it fresh.",
       price: 1200,
       category: "breakfast",
       ingredients: ["Sourdough bread", "Avocado", "Fried egg", "Chili flakes", "Chives"],
@@ -19,7 +19,7 @@ async function seed() {
     },
     {
       name: "Greek Yogurt Bowl",
-      description: "Thick Greek yogurt topped with raspberries, blackberries and blueberries, finished with crunchy granola.",
+      description: "Thick Greek yogurt piled with raspberries, blackberries and blueberries, with granola for crunch. A light way to start the morning.",
       price: 900,
       category: "breakfast",
       ingredients: ["Greek yogurt", "Mixed berries", "Granola"],
@@ -31,7 +31,7 @@ async function seed() {
     // ---------- lunch ----------
     {
       name: "Grilled Chicken Salad",
-      description: "Grilled chicken over crisp greens with roasted butternut squash, apple, dried cranberries, pecans, bacon, crumbled cheese and a boiled egg, in a house vinaigrette.",
+      description: "Grilled chicken on crisp greens with roasted butternut squash and apple for sweetness, cranberries and pecans for chew, and bacon and crumbled cheese for salt. Finished with a boiled egg and our house vinaigrette.",
       price: 1450,
       category: "lunch",
       ingredients: ["Grilled chicken", "Mixed greens", "Butternut squash", "Apple", "Dried cranberries", "Pecans", "Bacon", "Crumbled cheese", "Boiled egg", "Cherry tomatoes"],
@@ -41,7 +41,7 @@ async function seed() {
     },
     {
       name: "Pesto Penne",
-      description: "Penne tossed in house-made basil pesto with pine nuts and shaved parmesan.",
+      description: "Penne tossed in basil pesto we make in-house, with pine nuts and shaved parmesan. Simple, bright, and an easy lunch.",
       price: 1350,
       category: "lunch",
       ingredients: ["Penne pasta", "Basil pesto", "Pine nuts", "Parmesan"],
@@ -53,7 +53,7 @@ async function seed() {
     // ---------- dinner ----------
     {
       name: "Pan-Seared Salmon",
-      description: "Spice-crusted salmon fillets with asparagus, peas, baby potatoes and cherry tomatoes, finished with fresh lemon and herbs.",
+      description: "Spice-crusted salmon over asparagus, peas, baby potatoes and cherry tomatoes, with fresh lemon and herbs to cut through the spice. The lighter dinner on the menu.",
       price: 2200,
       category: "dinner",
       ingredients: ["Salmon", "Asparagus", "Green peas", "Baby potatoes", "Cherry tomatoes", "Lemon"],
@@ -63,7 +63,7 @@ async function seed() {
     },
     {
       name: "Ribeye Steak",
-      description: "21-day dry-aged ribeye, grilled and finished with rosemary butter and roasted garlic.",
+      description: "A 21-day dry-aged ribeye, grilled and finished with rosemary butter and roasted garlic. Deep, beefy flavor; we would order it medium-rare.",
       price: 3200,
       category: "dinner",
       ingredients: ["Ribeye steak", "Rosemary butter", "Roasted garlic"],
@@ -73,7 +73,7 @@ async function seed() {
     },
     {
       name: "Wild Mushroom Risotto",
-      description: "Slow-cooked arborio rice with chanterelle and wild mushrooms, finished with butter, parmesan and truffle oil.",
+      description: "Arborio rice cooked slowly with chanterelles and wild mushrooms, finished with butter, parmesan and a little truffle oil. Rich, earthy and filling enough to be the whole meal.",
       price: 1900,
       category: "dinner",
       ingredients: ["Arborio rice", "Wild mushrooms", "Truffle oil", "Parmesan"],
@@ -85,7 +85,7 @@ async function seed() {
     // ---------- drinks ----------
     {
       name: "Espresso",
-      description: "A classic double shot, locally roasted.",
+      description: "A classic double shot of locally roasted espresso, pulled to order.",
       price: 350,
       category: "drinks",
       ingredients: ["Espresso"],
@@ -95,7 +95,7 @@ async function seed() {
     },
     {
       name: "Oat Milk Latte",
-      description: "Espresso steamed with oat milk.",
+      description: "Espresso steamed with oat milk. Smooth, mellow, and an easy first order of the morning.",
       price: 500,
       category: "drinks",
       ingredients: ["Espresso", "Oat milk"],
@@ -105,7 +105,7 @@ async function seed() {
     },
     {
       name: "Sparkling Lime",
-      description: "House-carbonated water with fresh lime, orange slices and mint.",
+      description: "House-carbonated water with fresh lime, orange slices and mint. Crisp and refreshing, and good alongside anything rich.",
       price: 400,
       category: "drinks",
       ingredients: ["Sparkling water", "Fresh lime", "Orange slices", "Mint leaves"],
@@ -117,7 +117,7 @@ async function seed() {
     // ---------- desserts ----------
     {
       name: "Dark Chocolate Lava Cake",
-      description: "Warm dark chocolate cake with a molten center, served with vanilla ice cream and fresh raspberries.",
+      description: "Warm dark chocolate cake with a molten center, served with vanilla ice cream and fresh raspberries. Good to share, or not.",
       price: 1100,
       category: "desserts",
       ingredients: ["Dark chocolate", "Vanilla ice cream", "Raspberries", "Mint leaves"],

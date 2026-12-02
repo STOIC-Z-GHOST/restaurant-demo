@@ -5,6 +5,7 @@ import Link from "next/link";
 import BookingCountdown from "../components/BookingCountdown";
 import SectionDivider from "../components/SectionDivider";
 import SiteHeader from "../components/SiteHeader";
+import HostContact from "../components/HostContact";
 import {
   MAX_EMAIL_LENGTH,
   MAX_NAME_LENGTH,
@@ -188,6 +189,9 @@ export default function ReservationsPage() {
                   <p className="font-body text-[15px] leading-[1.6] mt-2">
                     6:00 AM – 12:00 AM
                   </p>
+                  <p className="font-body text-sm leading-[1.6] mt-1 text-[#96876f]">
+                    Coffee and bar until midnight. The kitchen closes at 10:30 PM.
+                  </p>
                 </div>
 
                 <div>
@@ -202,6 +206,15 @@ export default function ReservationsPage() {
                   <p className="font-body text-[15px] leading-[1.6] mt-2">
                     +251 91 234 5678
                   </p>
+                </div>
+
+                <div>
+                  <h3 className="font-display font-semibold uppercase text-xs tracking-[0.18em] text-[#c9a66b]">Good to know</h3>
+                  <ul className="font-body text-[15px] leading-[1.6] mt-2 space-y-1.5">
+                    <li>Walk-ins are welcome. We hold reservations for 15 minutes.</li>
+                    <li>Booking for 8 or more, or have a special request? Message the host directly.</li>
+                  </ul>
+                  <HostContact />
                 </div>
               </div>
             </aside>

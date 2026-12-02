@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Cinzel, Cormorant_Garamond, Lato } from "next/font/google";
+import { Caveat, Cinzel, Cormorant_Garamond, Lato } from "next/font/google";
 
 // Cinzel: the brand voice — logo, nav, eyebrows, category headers, buttons.
 const cinzel = Cinzel({
@@ -29,6 +29,14 @@ const lato = Lato({
   display: "swap",
 });
 
+// Caveat: the handwritten touches only — "Chef's pick" tags. Used sparingly.
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-hand",
+  display: "swap",
+});
+
 // Absolute base so relative OG/Twitter image paths resolve to full URLs
 // (link-preview crawlers need absolute URLs). Set NEXT_PUBLIC_SITE_URL to the
 // real domain once there is one; on Vercel the production URL is used otherwise.
@@ -39,7 +47,7 @@ const siteUrl =
     : "http://localhost:3000");
 
 const description =
-  "AHADU — an all-day restaurant and cafe in Bole, Addis Ababa. Browse the menu, see the room, and reserve a table.";
+  "AHADU — an all-day restaurant and café in Bole, Addis Ababa. Locally roasted espresso from 6 AM, dry-aged ribeye after dark, open until midnight. See the menu and reserve a table.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -67,7 +75,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cinzel.variable} ${cormorant.variable} ${lato.variable}`}>
+    <html lang="en" className={`${cinzel.variable} ${cormorant.variable} ${lato.variable} ${caveat.variable}`}>
       <body>{children}</body>
     </html>
   );

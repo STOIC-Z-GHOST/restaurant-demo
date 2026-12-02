@@ -112,3 +112,57 @@ header :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
+
+/* ---- splash screen -------------------------------------------------------
+   The glyph is revealed bottom-to-top by sliding one soft-edged mask over it.
+   The mask is 3x the element's height: its bottom third is opaque, the middle
+   third is the feathered edge, its top third is transparent. Position 0% shows
+   the transparent part (hidden); 100% shows the opaque part (fully revealed). */
+.splash-glyph {
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 33.333%, transparent 66.666%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, #000 33.333%, transparent 66.666%, transparent 100%);
+  -webkit-mask-size: 100% 300%;
+  mask-size: 100% 300%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  filter: drop-shadow(0 0 24px rgba(224, 180, 110, 0.35));
+  animation: splash-reveal 1400ms cubic-bezier(0.22, 1, 0.36, 1) 100ms forwards;
+}
+
+@keyframes splash-reveal {
+  from {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    transform: translateY(24px);
+  }
+  to {
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+    transform: translateY(0);
+  }
+}
+
+.splash-glow {
+  opacity: 0;
+  animation: splash-glow-in 1500ms ease-out 100ms forwards;
+}
+
+@keyframes splash-glow-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-glyph {
+    animation: none;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+  .splash-glow {
+    animation: none;
+    opacity: 1;
+  }
+}

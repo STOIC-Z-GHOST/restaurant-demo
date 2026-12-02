@@ -135,6 +135,9 @@ Vercel deploy), `app/layout.tsx`, `app/globals.css`, `tailwind.config.js`,
    Also set `SESSION_SECRET` — a separate random string of 32+ characters used
    only to sign the session cookie (`openssl rand -hex 32`). Both are required;
    changing `SESSION_SECRET` signs everyone out.
+   Optionally set `NEXT_PUBLIC_WHATSAPP_NUMBER` (digits only, with country
+   code) and/or `NEXT_PUBLIC_TELEGRAM_USERNAME` (no @) to show "message the host"
+   buttons on the reservation page — nothing is shown until you set a real one.
    Optionally set `NEXT_PUBLIC_SITE_URL` (e.g. `https://ahadu.example.com`) so
    link previews use the right absolute URL for the Open Graph image.
 2. Set `DATABASE_URL` (Neon Postgres connection string) — locally in `.env.local`,
