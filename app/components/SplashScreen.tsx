@@ -17,17 +17,15 @@ const GLYPH_W = 718;
 const GLYPH_H = 767;
 
 // Timeline (keep in sync with the .splash-stroke-* rules in globals.css):
-//   0.10s  pen starts at the base       1.90s  strokes finished (1.8s of drawing)
-//   hold 0.25s, then the black curtain lifts away             => ~2.7s total
+//   0.10s  pen starts at the base       2.60s  strokes finished (2.5s of drawing)
+//   hold 0.25s, then the black curtain lifts away             => ~3.4s total
 const REVEAL_DELAY_MS = 100;
-const REVEAL_MS = 1800;
+const REVEAL_MS = 2500;
 const HOLD_MS = 250;
 const EXIT_MS = 550;
-const SKIP_EXIT_MS = 350;
 
 export default function SplashScreen({ onComplete }: { onComplete: () => void }) {
   const [phase, setPhase] = useState<"intro" | "exit">("intro");
-  const [fast, setFast] = useState(false);
 
   // Hero passes a fresh onComplete every render (it re-renders on mouse move),
   // so keep the latest in a ref and run the timers once.
@@ -36,15 +34,11 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
   const exitingRef = useRef(false);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
-  function beginExit(quick: boolean) {
+  function beginExit() {
     if (exitingRef.current) return;
     exitingRef.current = true;
-    timersRef.current.forEach(clearTimeout);
-    setFast(quick);
     setPhase("exit");
-    timersRef.current = [
-      setTimeout(() => onCompleteRef.current(), (quick ? SKIP_EXIT_MS : EXIT_MS) + 50),
-    ];
+    timersRef.current = [setTimeout(() => onCompleteRef.current(), EXIT_MS + 50)];
   }
 
   useEffect(() => {
@@ -53,32 +47,22 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
       return;
     }
     timersRef.current = [
-      setTimeout(() => beginExit(false), REVEAL_DELAY_MS + REVEAL_MS + HOLD_MS),
+      setTimeout(beginExit, REVEAL_DELAY_MS + REVEAL_MS + HOLD_MS),
     ];
-    // any key press or scroll skips, like a click or tap
-    const skip = () => beginExit(true);
-    window.addEventListener("keydown", skip);
-    window.addEventListener("wheel", skip, { passive: true });
-    return () => {
-      timersRef.current.forEach(clearTimeout);
-      window.removeEventListener("keydown", skip);
-      window.removeEventListener("wheel", skip);
-    };
+    return () => timersRef.current.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const exiting = phase === "exit";
-  const exitMs = fast ? SKIP_EXIT_MS : EXIT_MS;
 
   return (
     // The black curtain: lifts upward to uncover the hero photo beneath.
     <div
-      onClick={() => beginExit(true)}
       role="presentation"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black cursor-pointer"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black"
       style={{
         transform: exiting ? "translateY(-100%)" : "translateY(0)",
-        transition: `transform ${exitMs}ms cubic-bezier(0.76, 0, 0.24, 1)`,
+        transition: `transform ${EXIT_MS}ms cubic-bezier(0.76, 0, 0.24, 1)`,
         pointerEvents: exiting ? "none" : "auto",
       }}
     >
@@ -95,7 +79,7 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
       <div
         style={{
           opacity: exiting ? 0 : 1,
-          transition: `opacity ${fast ? 150 : 300}ms ease-out`,
+          transition: `opacity 300ms ease-out`,
           filter: "drop-shadow(0 0 24px rgba(224,180,110,0.35))",
         }}
       >
@@ -152,23 +136,6 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
           />
         </svg>
       </div>
-
-      {/* quiet skip control; clicking anywhere also skips */}
-      <button
-        type="button"
-        aria-label="Skip intro"
-        onClick={(e) => {
-          e.stopPropagation();
-          beginExit(true);
-        }}
-        className="absolute left-1/2 -translate-x-1/2 px-4 py-3 font-body text-[11px] uppercase tracking-[0.25em] text-white/40 transition-colors duration-300 hover:text-white/90 focus-visible:text-white/90 focus-visible:outline-none"
-        style={{
-          bottom: "calc(2rem + env(safe-area-inset-bottom, 0px))",
-          opacity: exiting ? 0 : undefined,
-        }}
-      >
-        Skip
-      </button>
     </div>
   );
 }

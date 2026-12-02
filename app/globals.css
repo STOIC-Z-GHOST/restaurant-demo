@@ -120,11 +120,13 @@ header :focus-visible {
    --hide is how far past "empty" the dash starts, so the round cap of the
    line isn't visible before it begins; --gap just keeps the next dash off
    the path.
-   Easing: brisk and confident off the base, then a long, gentle settle at the
-   tip, with no overshoot. Total drawing time is 1.8s (stroke A and B both
-   finish together at 1.9s after load; C is the short hook on the head). */
+   Easing: steady off the base, then a long, gentle settle at the tip, with
+   no overshoot. Drawing takes 2.5s (strokes A, B and C all finish together
+   at 2.6s after load; C is the short hook on the head). To slow it down or
+   speed it up, scale the three --dur / C --delay values and REVEAL_MS in
+   SplashScreen.tsx together. */
 :root {
-  --splash-ease: cubic-bezier(0.3, 0.55, 0.15, 1);
+  --splash-ease: cubic-bezier(0.35, 0.1, 0.25, 1);
 }
 
 .splash-stroke {
@@ -138,9 +140,9 @@ header :focus-visible {
   animation: splash-draw var(--dur) var(--splash-ease) var(--delay) both;
 }
 
-.splash-stroke-a { --dur: 1800ms; --delay: 100ms; }
-.splash-stroke-b { --dur: 1680ms; --delay: 220ms; }
-.splash-stroke-c { --dur: 800ms;  --delay: 1100ms; }
+.splash-stroke-a { --dur: 2500ms; --delay: 100ms; }
+.splash-stroke-b { --dur: 2380ms; --delay: 220ms; }
+.splash-stroke-c { --dur: 1000ms; --delay: 1600ms; }
 
 @keyframes splash-draw {
   to {
