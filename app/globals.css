@@ -114,39 +114,44 @@ header :focus-visible {
 }
 
 /* ---- splash screen -------------------------------------------------------
-   The mark is revealed bottom-to-top with ONE clip-path wipe (a hard, clean
-   edge climbing up the glyph) plus a small rise and fade. Everything is on the
-   GPU-friendly properties (clip-path / transform / opacity).
-   The curve matters: a pure ease-out (e.g. 0.16, 1, 0.3, 1) does ~60% of the
-   wipe in the first 12% of the time, so the mark looks like it popped on.
-   This one starts gently, speeds up through the middle, then glides to a stop.
-   `both` keeps the glyph hidden during the start delay. */
+   The mark is drawn on like a pen stroke: each .splash-stroke is an invisible
+   white line inside an SVG mask, revealed with stroke-dashoffset (pathLength
+   is normalised to 1, so the numbers below are fractions of each line).
+   --hide is how far past "empty" the dash starts, so the round cap of the
+   line isn't visible before it begins; --gap just keeps the next dash off
+   the path.
+   Easing: brisk and confident off the base, then a long, gentle settle at the
+   tip, with no overshoot. Total drawing time is 1.8s (stroke A and B both
+   finish together at 1.9s after load; C is the short hook on the head). */
 :root {
-  --splash-ease: cubic-bezier(0.5, 0, 0.1, 1);
+  --splash-ease: cubic-bezier(0.3, 0.55, 0.15, 1);
 }
 
-.splash-glyph-reveal {
-  animation: splash-reveal 1400ms var(--splash-ease) 100ms both;
-  will-change: clip-path, transform, opacity;
+.splash-stroke {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 116;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 var(--gap);
+  stroke-dashoffset: var(--hide);
+  animation: splash-draw var(--dur) var(--splash-ease) var(--delay) both;
 }
 
-@keyframes splash-reveal {
-  from {
-    clip-path: inset(100% 0 0 0);
-    opacity: 0.4;
-    transform: translateY(8px);
-  }
+.splash-stroke-a { --dur: 1800ms; --delay: 100ms; }
+.splash-stroke-b { --dur: 1680ms; --delay: 220ms; }
+.splash-stroke-c { --dur: 800ms;  --delay: 1100ms; }
+
+@keyframes splash-draw {
   to {
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
-    transform: translateY(0);
+    stroke-dashoffset: 0;
   }
 }
 
-/* warm ambient glow behind the 3D mark (not used with the flat vector mark) */
+/* warm ambient glow behind the mark */
 .splash-glow {
   opacity: 0;
-  animation: splash-glow-in 1400ms ease-out 100ms both;
+  animation: splash-glow-in 1600ms ease-out 100ms both;
 }
 
 @keyframes splash-glow-in {
@@ -156,9 +161,13 @@ header :focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-glyph-reveal,
+  .splash-stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
   .splash-glow {
     animation: none;
+    opacity: 1;
   }
 }
 
