@@ -192,6 +192,19 @@ export default function ReservationsPage() {
                   <p className="font-body text-sm leading-[1.6] mt-1 text-[#96876f]">
                     Coffee and bar until midnight. The kitchen closes at 10:30 PM.
                   </p>
+                  <p className="font-body text-sm leading-[1.6] mt-1 text-[#96876f]">
+                    Weekend brunch, Saturday and Sunday, 9 AM – 2 PM.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-display font-semibold uppercase text-xs tracking-[0.18em] text-[#c9a66b]">
+                    Buna <span lang="am" className="font-ethiopic normal-case tracking-normal text-sm">ቡና</span>
+                  </h3>
+                  <p className="font-body text-[15px] leading-[1.6] mt-2">
+                    Our coffee ceremony: beans roasted, ground and poured at your
+                    table. Ask your server, and allow about 30 minutes.
+                  </p>
                 </div>
 
                 <div>

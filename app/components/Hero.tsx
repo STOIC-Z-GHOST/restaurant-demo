@@ -86,6 +86,14 @@ export default function Hero() {
         >
           AHADU
         </h1>
+        {/* the name in Ge'ez script, small and quiet */}
+        <p
+          lang="am"
+          className="mt-1 font-ethiopic text-lg sm:text-xl tracking-[0.35em] text-[#c9a66b]"
+          style={{ textShadow: "0 1px 8px rgba(0,0,0,0.8)" }}
+        >
+          አሐዱ
+        </p>
 
         {/* Tagline. Sits over bright marble veins and pendant lights that are
             close to its own gold, so it gets (1) a pale cream colour instead of
@@ -104,8 +112,8 @@ export default function Hero() {
                 "0 1px 2px rgba(0,0,0,0.95), 0 0 14px rgba(0,0,0,0.85), 0 0 32px rgba(0,0,0,0.6)",
             }}
           >
-            <span className="block sm:inline">Locally roasted espresso from 6 AM.</span>{" "}
-            <span className="block sm:inline">Dry-aged ribeye after dark.</span>
+            <span className="block sm:inline">Buna, roasted and poured at the table.</span>{" "}
+            <span className="block sm:inline">Weekend brunch. Dinner until late.</span>
           </p>
         </div>
 

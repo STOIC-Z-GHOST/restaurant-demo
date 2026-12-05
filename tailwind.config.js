@@ -20,6 +20,7 @@ module.exports = {
         serif: ["var(--font-serif)", "Georgia", "serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
         hand: ["var(--font-hand)", "cursive"],
+        ethiopic: ["var(--font-ethiopic)", "Nyala", "Kefa", "serif"],
       },
     },
   },
