@@ -10,7 +10,9 @@
     "db:push": "drizzle-kit push",
     "db:seed": "tsx db/seed.ts",
     "db:update-menu": "tsx db/update-menu.ts",
-    "db:migrate-images": "tsx db/migrate-image-paths.ts"
+    "db:migrate-images": "tsx db/migrate-image-paths.ts",
+    "db:add-gallery": "tsx db/add-gallery-images.ts",
+    "db:add-menu": "tsx db/add-menu-items.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.10.0",

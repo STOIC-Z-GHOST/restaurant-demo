@@ -179,9 +179,9 @@ export default function ReservationsPage() {
             </div>
 
             {/* visit us — the one dark panel on the page, echoing the home screen */}
-            <aside className="md:col-span-2 bg-[#120e0a] text-[#d8cbb0] rounded-sm p-8 md:sticky md:top-24">
+            <aside className="md:col-span-2 bg-[#0f3350] text-[#d6deea] rounded-sm p-8 md:sticky md:top-[calc(var(--header-h)+1rem)]">
               <h2 className="font-serif font-medium text-3xl leading-[1.2] text-[#f1e9d8]">Visit us</h2>
-              <div className="h-px bg-[#3d3223] my-5" />
+              <div className="h-px bg-[#2f5a80] my-5" />
 
               <div className="space-y-6">
                 <div>

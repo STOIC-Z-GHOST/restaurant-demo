@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     orientation: "portrait",
     // shown by the OS while the app launches, before our own splash plays
     background_color: "#000000",
-    theme_color: "#120e0a",
+    theme_color: "#0f3350",
     lang: "en",
     categories: ["food", "lifestyle"],
     icons: [

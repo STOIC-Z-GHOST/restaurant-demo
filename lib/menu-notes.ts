@@ -31,6 +31,12 @@ export const MENU_NOTES: Record<string, MenuNote> = {
   "Wild Mushroom Risotto": {
     pairing: { item: "Sparkling Lime", why: "it cuts through the butter and parmesan" },
   },
+  "Doro Wet": {
+    pairing: { item: "Sparkling Lime", why: "it cools the berbere heat" },
+  },
+  "Mulmul Bread": {
+    pairing: { item: "Espresso", why: "a soft bread beside a strong cup" },
+  },
   Espresso: {
     pairing: { item: "Dark Chocolate Lava Cake", why: "bitter against sweet" },
   },

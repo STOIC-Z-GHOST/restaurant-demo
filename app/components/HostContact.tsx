@@ -11,7 +11,7 @@ export default function HostContact() {
   if (!wa && !tg) return null;
 
   const pill =
-    "inline-flex items-center rounded-full border border-[#3d3223] px-4 py-2 font-body text-sm text-[#d8cbb0] transition-colors duration-300 hover:border-[#c9a66b] hover:text-[#c9a66b]";
+    "inline-flex items-center rounded-full border border-[#3b6384] px-4 py-2 font-body text-sm text-[#d6deea] transition-colors duration-300 hover:border-[#c9a66b] hover:text-[#c9a66b]";
   const waText = encodeURIComponent(
     "Hi AHADU, I'd like to ask about a group booking or a special request."
   );

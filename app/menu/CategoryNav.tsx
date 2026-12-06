@@ -22,7 +22,7 @@ export default function CategoryNav({ categories }: { categories: Cat[] }) {
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setActive(visible[0].target.id);
       },
-      { rootMargin: "-130px 0px -60% 0px", threshold: 0 }
+      { rootMargin: "-160px 0px -60% 0px", threshold: 0 }
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
@@ -31,7 +31,7 @@ export default function CategoryNav({ categories }: { categories: Cat[] }) {
   return (
     <nav
       aria-label="Menu sections"
-      className="sticky top-16 z-30 bg-background border-b border-line"
+      className="sticky top-[var(--header-h)] z-30 bg-background border-b border-line"
     >
       <div className="mx-auto max-w-6xl overflow-x-auto px-4 sm:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <ul className="flex gap-2 py-2.5 sm:py-3 sm:justify-center min-w-max sm:min-w-0">

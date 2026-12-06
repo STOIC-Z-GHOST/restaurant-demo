@@ -1,11 +1,4 @@
-import Diamond from "./Diamond";
-
+// A short length of the woven border. Pass width via className (e.g. max-w-[220px]).
 export default function SectionDivider({ className = "" }: { className?: string }) {
-  return (
-    <div className={`flex items-center gap-3 ${className}`}>
-      <div className="h-px flex-1 bg-line" />
-      <Diamond />
-      <div className="h-px flex-1 bg-line" />
-    </div>
-  );
+  return <div aria-hidden="true" className={`band-h h-4 w-full ${className}`} />;
 }

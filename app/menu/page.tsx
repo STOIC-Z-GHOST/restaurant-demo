@@ -102,7 +102,7 @@ export default async function MenuPage() {
           <section
             key={group.category}
             id={group.category}
-            className="scroll-mt-32 pt-6 sm:pt-10"
+            className="scroll-mt-40 pt-6 sm:pt-10"
           >
             {/* category banner — painted, not photographed, so it looks
                 intentional at any height; see note above */}

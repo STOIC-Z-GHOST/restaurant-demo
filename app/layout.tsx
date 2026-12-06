@@ -62,7 +62,7 @@ const description =
 
 // Colours the browser bar / installed-app title bar to match the site's top bar.
 export const viewport: Viewport = {
-  themeColor: "#120e0a",
+  themeColor: "#0f3350",
 };
 
 export const metadata: Metadata = {

@@ -86,7 +86,7 @@ export default function InstallPrompt() {
 
   return (
     <div
-      className="fixed right-3 z-30 flex items-center gap-1 rounded-full border border-[#3d3223] bg-[#120e0a]/90 py-1 pl-4 pr-1 font-body text-xs tracking-wide text-[#d8cbb0] backdrop-blur-sm"
+      className="fixed right-3 z-30 flex items-center gap-1 rounded-full border border-[#3b6384] bg-[#0f3350]/90 py-1 pl-4 pr-1 font-body text-xs tracking-wide text-[#d8cbb0] backdrop-blur-sm"
       style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom, 0px))" }}
       role="region"
       aria-label="Install the AHADU app"

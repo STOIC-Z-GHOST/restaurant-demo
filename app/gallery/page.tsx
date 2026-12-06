@@ -34,13 +34,23 @@ export default async function GalleryPage() {
           <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {images.map((img) => (
               <figure key={img.id} className="group">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-line bg-muted">
+                {/* Portrait-friendly frame: the whole photo is shown, never cropped,
+                    and a blurred copy fills any leftover space. */}
+                <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-line bg-muted">
+                  <Image
+                    src={img.imageUrl}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="64px"
+                    className="object-cover scale-125 blur-2xl opacity-70"
+                  />
                   <Image
                     src={img.imageUrl}
                     alt={img.caption ?? ""}
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
                 {img.caption && (

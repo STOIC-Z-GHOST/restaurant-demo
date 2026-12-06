@@ -125,6 +125,37 @@ async function seed() {
       imageUrl: "/images/menu/lava-cake.jpg",
       available: true,
     },
+    // ---------- traditional additions ----------
+    {
+      name: "Doro Wet",
+      description: "Chicken slow-cooked in a deep berbere sauce, with hard-boiled eggs and fresh ayib cheese, served on injera. Rich, spicy, and meant to be eaten with your hands.",
+      price: 1400,
+      category: "lunch",
+      ingredients: ["Chicken", "Berbere spice", "Niter kibbeh (spiced butter)", "Onions", "Garlic", "Ginger", "Hard-boiled eggs", "Ayib (fresh cheese)", "Injera"],
+      dietaryTags: ["spicy"],
+      imageUrl: "/images/menu/doro-wet.webp",
+      available: true,
+    },
+    {
+      name: "Doro Wet",
+      description: "The same slow-cooked berbere chicken in a smaller morning plate, with a hard-boiled egg and ayib cheese, served with injera.",
+      price: 1100,
+      category: "breakfast",
+      ingredients: ["Chicken", "Berbere spice", "Niter kibbeh (spiced butter)", "Onions", "Garlic", "Ginger", "Hard-boiled egg", "Ayib (fresh cheese)", "Injera"],
+      dietaryTags: ["spicy"],
+      imageUrl: "/images/menu/doro-wet.webp",
+      available: true,
+    },
+    {
+      name: "Mulmul Bread",
+      description: "A soft, spongy Ethiopian wheat bread, baked in small rounds and traditionally made for holidays. Served sliced and warm, for dipping or to sit beside a cup of buna.",
+      price: 400,
+      category: "breakfast",
+      ingredients: ["Wheat flour", "Yeast", "Water", "Salt"],
+      dietaryTags: ["vegetarian"],
+      imageUrl: "/images/menu/mulmul-bread.webp",
+      available: true,
+    },
   ]);
 
   console.log("Seeding gallery images...");
@@ -133,6 +164,8 @@ async function seed() {
     { imageUrl: "/images/hero-bg.webp", caption: "The marble island, evenings", sortOrder: 1 },
     { imageUrl: "/images/gallery/open-shelving.webp", caption: "Open shelving, kitchenside", sortOrder: 2 },
     { imageUrl: "/images/gallery/bar-shelving.webp", caption: "The bar", sortOrder: 3 },
+    { imageUrl: "/images/gallery/coffee-ceremony-cups.webp", caption: "Buna: the cups poured, the incense lit", sortOrder: 4 },
+    { imageUrl: "/images/gallery/coffee-ceremony-jebena.webp", caption: "The jebena, ready for the second round", sortOrder: 5 },
   ]);
 
   console.log("Seed complete.");

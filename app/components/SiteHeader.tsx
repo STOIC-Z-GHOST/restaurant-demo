@@ -26,7 +26,7 @@ export default function SiteHeader() {
         className={`font-display font-medium uppercase text-[11px] sm:text-[13px] tracking-[0.12em] py-1 border-b transition-colors duration-300 ${
           active
             ? "text-[#c9a66b] border-[#c9a66b]"
-            : "text-[#d8cbb0] border-transparent hover:text-[#f1e9d8]"
+            : "text-[#d6deea] border-transparent hover:text-[#f1e9d8]"
         }`}
       >
         <span className="sm:hidden">{link.short}</span>
@@ -36,8 +36,8 @@ export default function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 h-16 bg-[#120e0a] border-b border-[#3d3223]">
-      <div className="mx-auto grid h-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-12">
+    <header className="sticky top-0 z-40 h-[var(--header-h)] bg-[#0f3350]">
+      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-12">
         <nav aria-label="Main" className="flex items-center gap-3 sm:gap-9">
           {LEFT.map(renderLink)}
         </nav>
@@ -54,6 +54,8 @@ export default function SiteHeader() {
           {RIGHT.map(renderLink)}
         </nav>
       </div>
+      {/* the woven border: pure trim, sits below the bar and under nothing */}
+      <div aria-hidden="true" className="band-h h-[var(--band-h)] w-full" />
     </header>
   );
 }

@@ -57,7 +57,7 @@ html {
   --muted: #cfc1a3; /* quiet fills: hover, image placeholders */
 
   --foreground: #2b2219; /* body text */
-  --foreground-strong: #16100a; /* headings, prices, emphasis */
+  --foreground-strong: #0f3350; /* headings, dish names, active pills, buttons: deep denim */
   --secondary: #4a3d2e; /* descriptions */
   --muted-foreground: #54462f; /* captions, labels */
 
@@ -111,6 +111,33 @@ header :focus-visible {
 .admin-scope select:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
+}
+
+/* ---- woven border (taken from a real tilet band) ------------------------
+   Used as trim only: under the top bar, as the divider under page titles and
+   down both edges of the home page. Nothing is ever placed on top of it.
+   --band-h is the thickness of the bar's border; --header-h is the whole
+   sticky header (the 4rem bar plus that border). */
+:root {
+  --band-h: 18px;
+  --header-h: calc(4rem + var(--band-h));
+}
+@media (min-width: 640px) {
+  :root {
+    --band-h: 26px;
+  }
+}
+
+.band-h {
+  background-image: url("/images/border/band-h.webp");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+}
+
+.band-v {
+  background-image: url("/images/border/band-v.webp");
+  background-repeat: repeat-y;
+  background-size: 100% auto;
 }
 
 /* ---- splash screen -------------------------------------------------------

@@ -77,6 +77,10 @@ export default function Hero() {
         }}
       />
 
+      {/* the woven border down both edges, like the front panel of a dress */}
+      <div aria-hidden="true" className="band-v pointer-events-none absolute inset-y-0 left-0 z-[5] w-[22px] sm:w-[28px]" />
+      <div aria-hidden="true" className="band-v pointer-events-none absolute inset-y-0 right-0 z-[5] w-[22px] sm:w-[28px] -scale-x-100" />
+
       <div className="relative z-10 flex flex-col items-center px-6">
         <h1
           className="font-display font-semibold text-[clamp(2.5rem,8vw,5.5rem)] tracking-[0.2em] text-foreground-strong"
